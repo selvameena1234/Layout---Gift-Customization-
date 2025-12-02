@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Bar</title>
+    <style>
+    </style>
+    <link rel="stylesheet" href="home.css"> </head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <div class="logo-container">
+                <img src="Frame 427318956.png" alt="Sparkle Gift Logo" class="logo-img">
+                <span class="logo-text">VibeyGiftJoy</span>
+            </div>
+        </div>
+
+        <nav class="navbar-center">
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+   <img src="Photo by Clem Onojeghuo.png" id="profileBtn" class="profile-img">
+
+<div id="accountPanel" class="account-panel">
+    <h3>My Accounts</h3>
+    <ul>
+        <li><a href="account.html"> Account Information</a></li>
+        <li>My order</li>
+        <li>Tracking order</li>
+        <li>Password Manager</li>
+        <li>Logout</li>
+    </ul>
+</div>
+
+                <li><a href="whishlist.html"><img src="heart (2).png" alt="Shopping Cart" class="cart-icon"></a></li>
+                           <li><a href=""><img src="cart.png" alt="Shopping Cart" class="cart-icon"></a></li>
+
+            </ul>
+        </nav>
+        </header>
+
+        <div class="navbar-right">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                <button type="submit" class="search-icon">
+                    &#128269; </button>
+            </div>
+            <a href="#" class="register-button">Register</a>
+        </div>
+    
+<br><br>
+
+
+<br><br>
+
+<table border="0" cellpadding="10" width="100%">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Date added</th>
+      <th>Stock Status</th>
+    </tr>
+  </thead>
+  <br><br>
+
+  <tbody id="wishlistTable"></tbody>
+  
+</table>
+<br><br>
+<div class="wishlist-actions">
+
+    <div class="left-actions">
+        <label>Wishlist link</label>
+        <input type="text" id="wishlistLink" value="http://example.com">
+        <button id="copyBtn" class="yellow-btn">Copy link</button>
+    </div>
+
+    <div class="right-actions">
+        <button class="removeFromWishlist" onclick="removeFromWishlist()">Clear Wishlist</button>
+        <button class="yellow-btn" onclick="addWishlistToCart()">Add to Cart</button>
+    </div>
+
+</div>
+
+<hr>
+<br><br><br>
+<footer class="site-footer">
+    <div class="footer-content-wrapper">
+        
+        <div class="footer-column footer-logo-section">
+            <div class="logo-container">
+                <img src="Frame 427318956.png" alt="Sparkle Gift Logo" class="logo-img">
+                <span class="logo-text">VibeyGiftJoy</span>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Customer service</h3>
+            <ul class="footer-links">
+                <li><a href="#">My Account</a></li>
+                <li><a href="#">Checkup</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Return</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-links">
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Blogs</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Career</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Our information</h3>
+            <ul class="footer-links">
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Terms & Condition</a></li>
+                <li><a href="#">Customer Feed back</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-info">
+            <div class="contact-detail">
+                <span class="contact-label">Mobile:</span> 123-456-789
+            </div>
+            <div class="contact-detail">
+                <span class="contact-label">Email:</span> Email_vibeygif@gmail.com
+            </div>
+            <div class="contact-detail">
+                <span class="contact-label">Address:</span> 12, north city-001
+            </div>
+
+            <div class="social-icons">
+                <a href="#" class="social-icon whatsapp"><img src="whatsapp.png" alt="new"></a>
+                 <a href="#" class="social-icon facebook"><img src="fb.avif" alt="new"></a> 
+                 <a href="#" class="social-icon instagram"><img src="insta2.webp" alt="new"></a> </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom-bar">
+        <p class="copyright">
+            © 2025 Giftey. co. All rights reserved.
+        </p>
+        <div class="bottom-links">
+            <a href="#">Terms & Conditions</a> | 
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
+
+<script>
+window.onload = function () {
+  let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+  let table = document.getElementById("wishlistTable");
+
+  wishlist.forEach(item => {
+    table.innerHTML += `
+      <tr>
+        <td><img src="${item.image}" width="80"></td>
+        <td>${item.name}</td>
+        <td>${item.price}</td>
+        <td>${new Date().toLocaleDateString()}</td>
+        <td>In Stock</td>
+        <td><button onclick="addToCartFromWishlist('${item.name}', '${item.price}', '${item.image}')">Add to Cart</button></td>
+        <td><button onclick="removeFromWishlist('${item.name}')">Remove</button></td>
+    
+
+      </tr>
+    `;
+  });
+};
+
+
+</script>
+<script>
+function removeFromWishlist(name) {
+
+
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    wishlist = wishlist.filter(item => item.name !== name);
+
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+    location.reload();
+}
+</script>
+<script>
+    
+</script>
+<style>
+    
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+
+  }
+  th, td {
+    text-align: left;
+    padding: 8px;
+  }
+  th {
+    background-color: #e6a700;
+    padding:30px 30px;
+
+  }
+  .wishlist-actions {
+    width: 70%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.left-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.left-actions input {
+    font-size: 22px;
+    padding: 12px 25px;
+    border-radius: 18px;
+    border: 2px solid #dcdcdc;
+    outline: none;
+    width: 350px;
+}
+
+.yellow-btn {
+    background-color: #e6a700;
+    color: #fff;
+    border: none;
+    font-size: 24px;
+    padding: 14px 35px;
+    border-radius: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yellow-btn:hover {
+    background: #d5a80d;
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+        background-color: #e6a700;
+
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.right-actions {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+.wishlist-actions{
+    margin-left: 200px;
+}
+/* Using a general reset and setting the font */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    
+}
+
+/* --- Navigation Bar Layout --- */
+.navbar {
+    display: flex;
+    /* Aligns items vertically in the center */
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 40px;
+    
+    min-height: 100px; /* Ensure sufficient height for all elements */
+}
+.nav-links li a img{
+    width: 50px;
+    height: 50px;
+    
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+.nav-links li a{
+    font-size: 24px;
+    
+}
+/* --- Left Section (Logo) --- */
+.navbar-left {
+    display: flex;
+    align-items: center;
+    
+}
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 200px;
+    gap:20px;
+}
+
+.logo-img {
+    width: 100px; /* Adjust size as needed */
+    height: 100px;
+    margin-left: 70px;
+    border-radius: 50%;
+    /* The image has a dark, reflective quality. This is purely visual and is done in the image asset itself. */
+}
+.heart-box {
+    width: 42px;
+    height: 42px;
+    background: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0px 0px 3px rgba(0,0,0,0.15);
+}
+
+.heart-icon {
+    stroke: #777; /* default grey border */
+    transition: 0.3s ease;
+}
+
+/* Active state */
+.heart-box.active {
+    box-shadow: inset 0 0 10px 2px rgba(255, 204, 0, 0.9);
+}
+
+.heart-box.active .heart-icon {
+    stroke: #ffcc00; /* yellow outline */
+}
+
+.logo-text {
+    font-family: 'Brush Script MT', cursive; /* Use a script/handwriting-like font */
+    font-size: 24px;
+    color: #333;
+    margin-top: -10px; /* Pull text up closer to the logo */
+}
+
+/* --- Center Section (Links) --- */
+.navbar-center {
+    /* Ensures the links are centered relative to the main content area */
+    flex-grow: 1;
+    display: flex;
+    justify-content: flex-start; /* Start the links from the left */
+    padding-left: 20px; /* Add some space from the logo */
+}
+.navbar-right{
+    display: flex;
+    margin-left: 700px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 5px 0;
+    /* Matches the black, bold, professional look */
+}
+
+.nav-links a:hover {
+    color: #f7b400; /* Example hover color */
+}
+
+/* --- Right Section (Search and Register) --- */
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+.nav-links li img{
+    width: 30px;
+    height: 30px;
+}
+/* --- Search Box --- */
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f0f0f0; /* Light gray background */
+    overflow: hidden; /* To contain the input and button */
+    height: 40px; /* Set a consistent height */
+    margin-right: 20px;
+}
+
+.search-box input[type="text"] {
+    border: none;
+    outline: none;
+    padding: 0 10px;
+    background-color: transparent;
+    font-size: 16px;
+    height: 100%;
+    width: 180px; /* Fixed width for the input field */
+}
+
+.search-icon {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0 10px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+}
+
+/* --- Register Button --- */
+.register-button {
+    text-decoration: none;
+    background-color: #f7b400; /* Yellow/Orange color from the image */
+    color: #000; /* Black text */
+    font-weight: bold;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 18px;
+    text-align: center;
+    min-width: 100px;
+    transition: background-color 0.3s ease;
+}
+
+.register-button:hover {
+    background-color: #e6a700; /* Darker yellow on hover */
+}
+.site-footer {
+    background-color: #ffc107; /* The vibrant yellow background color */
+    color: #000;
+    padding: 40px 20px 0;
+}
+
+/* --- Main Content Grid --- */
+.footer-content-wrapper {
+    display: grid;
+    /* Define 5 columns: 1 for the logo (wider), 3 for links, 1 for contact info */
+    grid-template-columns: 1.5fr repeat(3, 1fr) 1.5fr; 
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto 30px;
+    padding-bottom: 20px;
+}
+
+/* --- Logo Section (Column 1) --- */
+.footer-logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-container {
+    margin-bottom: 10px;
+}
+
+.logo-img {
+    width: 100px; /* Size matching the image */
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 5px;
+}
+
+.logo-text {
+    font-family: 'Brush Script MT', cursive; 
+    font-size: 24px;
+    font-weight: normal;
+    display: block;
+    margin-top: -10px;
+}
+
+/* --- Link Columns (2, 3, 4) --- */
+.footer-heading {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #000;
+    font-size: 0.95em;
+    transition: opacity 0.2s;
+}
+
+.footer-links a:hover {
+    opacity: 0.7;
+}
+
+/* --- Contact Info Column (Column 5) --- */
+.footer-contact-info {
+    font-size: 0.95em;
+}
+
+.contact-detail {
+    margin-bottom: 10px;
+}
+
+.contact-label {
+    font-weight: bold;
+    display: none; /* Hide label, as the text structure is flat in the image */
+}
+
+/* --- Social Icons --- */
+.social-icons {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    color: #ffc107; /* Yellow icon color */
+    border-radius: 50%;
+    font-size: 1.2em;
+    text-decoration: none;
+    line-height: 1; /* Center the text/icon */
+    padding: 5px;
+}
+
+/* --- Bottom Copyright Bar --- */
+.footer-bottom-bar {
+    text-align: center;
+    padding: 15px 0;
+    /* Use a slightly darker shade for a subtle separation */
+    background-color: #e6a700; 
+    font-size: 0.85em;
+}
+
+.copyright, .bottom-links {
+    margin: 5px 0;
+}
+
+.footer-bottom-bar a {
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+    .footer-content-wrapper {
+        /* Switch to 3 columns on tablets */
+        grid-template-columns: 1fr 1fr 1fr; 
+    }
+    
+    .footer-logo-section {
+        /* Span two columns to give it more space */
+        grid-column: span 2; 
+        margin-bottom: 20px;
+    }
+
+    .footer-contact-info {
+        /* Move contact info to the first row's last column */
+        grid-row: 1; 
+        grid-column: 3;
+        text-align: right;
+    }
+    .social-icons {
+        justify-content: flex-end; /* Align social icons to the right */
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-content-wrapper {
+        /* Switch to 2 columns on mobile */
+        grid-template-columns: 1fr 1fr; 
+    }
+    
+    .footer-logo-section,
+    .footer-contact-info {
+        grid-column: span 2; /* All items span full width */
+        text-align: left;
+        margin-bottom: 20px;
+    }
+    
+    .footer-contact-info {
+        grid-row: auto; /* Reset row order */
+        order: -1; /* Place contact info at the very top */
+    }
+    
+    .social-icons {
+        justify-content: flex-start;
+    }
+}
+
+.social-icon  img{
+    width: 300px;
+    height: 30px;
+}
+.profile-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.account-panel {
+    position: absolute;
+    top: 90px;
+    right: 20px;
+    width: 330px;
+    background: #f2c400;
+    padding: 20px;
+    border-radius: 10px;
+    display: none;    /* HIDDEN */
+    z-index: 9999;
+}
+.account-panel li a{
+    color:white
+}
+.account-panel h3 {
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+}
+
+.account-panel ul li {
+    background: black;
+    color: white;
+    padding: 10px;
+    margin: 10px 0;
+}
+  </style>

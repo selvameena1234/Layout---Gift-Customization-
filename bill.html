@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    </style>
+    <link rel="stylesheet" href="home.css"> </head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <div class="logo-container">
+                <img src="Frame 427318956.png" alt="Sparkle Gift Logo" class="logo-img">
+                <span class="logo-text">VibeyGiftJoy</span>
+            </div>
+        </div>
+
+        <nav class="navbar-center">
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+   <img src="Photo by Clem Onojeghuo.png" id="profileBtn" class="profile-img">
+
+<div id="accountPanel" class="account-panel">
+    <h3>My Accounts</h3>
+    <ul>
+        <li><a href="account.html"> Account Information</a></li>
+        <li>My order</li>
+        <li>Tracking order</li>
+        <li>Password Manager</li>
+        <li>Logout</li>
+    </ul>
+</div>
+
+                <li><a href="whishlist.html"><img src="heart (2).png" alt="Shopping Cart" class="cart-icon"></a></li>
+                           <li><a href=""><img src="cart.png" alt="Shopping Cart" class="cart-icon"></a></li>
+
+            </ul>
+        </nav>
+        </header>
+
+        <div class="navbar-right">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                <button type="submit" class="search-icon">
+                    &#128269; </button>
+            </div>
+            <a href="#" class="register-button">Register</a>
+        </div>
+    
+<br><br>
+<style>
+  :root{
+    --yellow: #F4C400;
+    --dark: #222;
+    --muted: #666;
+    --card-bg: #fff;
+    --radius: 12px;
+    --input-height: 38px;
+  }
+  body{
+    margin:0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background:#fff;
+    color:var(--dark);
+  }
+
+  .container{
+    max-width:1100px;
+    margin:24px auto;
+    padding:18px;
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:24px;
+    align-items:start;
+  }
+
+  
+  .billing-card{
+    background: var(--yellow);
+    padding:28px;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+  .billing-card h2{ margin:0 0 18px 0; color:#111; }
+  .row{ display:flex; gap:12px; }
+  .col{ flex:1; }
+  label{
+    display:block; font-size:13px; margin-bottom:6px; color:#111;
+  }
+  input[type="text"], input[type="email"], select{
+    width:100%; height:var(--input-height); padding:8px 12px;
+    border-radius:8px; border:1px solid rgba(0,0,0,0.15);
+    box-sizing:border-box;
+  }
+  .field{ margin-bottom:14px; }
+  .radio-wrap{ display:flex; gap:12px; margin-top:6px; }
+  .chip{
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:8px 14px; border-radius:999px; border:1px solid rgba(0,0,0,0.12);
+    background:transparent; cursor:pointer; font-weight:600;
+  }
+
+  .summary-col{ position:relative; }
+  .summary-box{
+    background:var(--card-bg); border-radius:10px; padding:16px;
+    border:1px solid rgba(0,0,0,0.12); box-shadow:0 6px 18px rgba(0,0,0,0.04);
+  }
+  .summary-box h3{ margin:0 0 8px 0; font-size:16px; }
+  .summary-line{ display:flex; justify-content:space-between; padding:6px 0; color:var(--muted); }
+  .summary-line.total{ font-weight:700; color:#0b7a2e; font-size:18px; border-top:1px solid #eee; margin-top:8px; padding-top:12px; }
+  .checkout-btn{
+    margin-top:12px; width:100%;
+    background:var(--yellow); border:none; height:44px; border-radius:8px;
+    font-weight:700; cursor:pointer;
+  }
+
+  .product-image{
+    margin-top:12px; border-radius:8px; overflow:hidden;
+  }
+  .product-image img{ width:100%; display:block; }
+
+  .coupon-row{ display:flex; gap:8px; margin-top:12px; align-items:center; }
+  .coupon-row input{ flex:1; }
+
+  .error{ color:#b30; font-size:13px; margin-top:6px; }
+
+  
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(0,0,0,0.45); display:none;
+    align-items:center; justify-content:center; z-index:9999;
+  }
+  .modal{
+    width:90%; max-width:500px; background:#fff; border-radius:12px; padding:18px;
+  }
+  .modal h3{ margin-top:0; }
+  .modal .btn-row{ display:flex; gap:10px; margin-top:16px; }
+  .btn{ padding:10px 14px; border-radius:8px; cursor:pointer; border:none; }
+  .btn.primary{ background:var(--yellow); font-weight:700; }
+  .btn.ghost{ background:transparent; border:1px solid #ddd; }
+
+
+  @media (max-width:960px){
+    .container{ grid-template-columns: 1fr; padding:12px; }
+    .summary-col{ order:2; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="billing-card" id="billingCard">
+    <h2>Billing Details</h2>
+
+    <div class="row">
+      <div class="col field">
+        <label for="firstName">First Name*</label>
+        <input id="firstName" type="text" placeholder="Ex. John">
+      </div>
+      <div class="col field">
+        <label for="lastName">Last Name*</label>
+        <input id="lastName" type="text" placeholder="Ex. Doe">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="country">Country*</label>
+      <select id="country">
+        <option value="">Select Country</option>
+        <option>India</option>
+        <option>United States</option>
+        <option>United Kingdom</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="street">Street Address*</label>
+      <input id="street" type="text" placeholder="Enter Street Address">
+    </div>
+
+    <div class="row">
+      <div class="col field">
+        <label for="city">City*</label>
+        <input id="city" type="text" placeholder="City">
+      </div>
+      <div class="col field">
+        <label for="state">State*</label>
+        <input id="state" type="text" placeholder="State">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col field">
+        <label for="zip">Zip Code*</label>
+        <input id="zip" type="text" placeholder="Zipcode">
+      </div>
+      <div class="col field">
+        <label for="phone">Phone*</label>
+        <input id="phone" type="text" placeholder="Enter Phone number">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">E-Mail*</label>
+      <input id="email" type="email" placeholder="Enter E-mail Id">
+    </div>
+
+    <div class="field">
+      <label>Delivery Address</label>
+      <div class="radio-wrap">
+        <button class="chip" data-val="different" onclick="selectDelivery(this)">Use a different billing address</button>
+        <button class="chip" data-val="same" onclick="selectDelivery(this)">Same as shipping address</button>
+      </div>
+    </div>
+
+    <div id="formError" class="error" style="display:none;"></div>
+  </div>
+
+  <div class="summary-col">
+    <div class="summary-box">
+      <h3>Order Summary</h3>
+
+      <div class="summary-line">
+        <span>Items</span><span id="sumItems">1</span>
+      </div>
+
+      <div class="summary-line">
+        <span>Subtotal</span><span id="sumSubtotal">Rs.1200</span>
+      </div>
+
+      <div class="summary-line">
+        <span>Shipping</span><span id="sumShipping">Rs.00.0</span>
+      </div>
+
+      <div class="summary-line">
+        <span>Taxes</span><span id="sumTax">Rs.00.0</span>
+      </div>
+
+      <div class="summary-line">
+        <span>Coupon Discount</span><span id="sumCoupon">Rs.200</span>
+      </div>
+
+      <div class="summary-line total">
+        <span>Total</span><span id="sumTotal">₹1000</span>
+      </div>
+
+      <button class="checkout-btn" id="proceedBtn" onclick="proceedToCheckout()"><a href="pay.html">Proceed to pay</a></button>
+    </div>
+
+    <div class="product-image">
+      <img src="image 35.png" alt="product">
+    </div>
+  </div>
+
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3>Confirm & Proceed</h3>
+    <p id="modalText">Checking your order details...</p>
+    <div class="btn-row">
+      <button class="btn ghost" onclick="closeModal()">Edit</button>
+      <button class="btn primary" onclick="goToPayment()">Proceed to Payment</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let cart = [
+    { name: "The Picture Frame Set", price: 1200, qty: 1 }
+  ];
+  let couponDiscount = 200;
+  let shipping = 0;
+  let tax = 0;
+
+  function formatRs(v){ return "₹" + v; }
+
+  function updateSummaryUI(){
+    const items = cart.reduce((s,i)=> s + i.qty, 0);
+    const subtotal = cart.reduce((s,i)=> s + (i.price * i.qty), 0);
+    const total = subtotal + shipping + tax - couponDiscount;
+
+    document.getElementById("sumItems").innerText = items;
+    document.getElementById("sumSubtotal").innerText = "Rs." + subtotal;
+    document.getElementById("sumShipping").innerText = "Rs." + shipping + ".0";
+    document.getElementById("sumTax").innerText = "Rs." + tax + ".0";
+    document.getElementById("sumCoupon").innerText = "Rs." + couponDiscount;
+    document.getElementById("sumTotal").innerText = formatRs(total);
+  }
+
+  updateSummaryUI();
+
+  function selectDelivery(el){
+    document.querySelectorAll('.chip').forEach(c=> c.style.borderColor = "rgba(0,0,0,0.12)");
+    el.style.borderColor = "#111";
+  }
+
+  function validateForm(){
+    const required = [
+      { id: 'firstName', name: 'First Name' },
+      { id: 'lastName', name: 'Last Name' },
+      { id: 'country', name: 'Country' },
+      { id: 'street', name: 'Street Address' },
+      { id: 'city', name: 'City' },
+      { id: 'state', name: 'State' },
+      { id: 'zip', name: 'Zip Code' },
+      { id: 'phone', name: 'Phone' },
+      { id: 'email', name: 'E-mail' },
+    ];
+
+    let errors = [];
+    for (const f of required){
+      const el = document.getElementById(f.id);
+      if (!el) continue;
+      const val = el.value && el.value.trim();
+      if (!val){
+        errors.push(f.name + " is required");
+      }
+    }
+
+    const email = document.getElementById('email').value.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      errors.push("Enter a valid email address");
+    }
+
+    const phone = document.getElementById('phone').value.trim();
+    if (phone && !/^[\d+\-()\s]{6,20}$/.test(phone)){
+      errors.push("Enter a valid phone number");
+    }
+
+    const errEl = document.getElementById('formError');
+    if (errors.length){
+      errEl.style.display = 'block';
+      errEl.innerText = errors.join(". ");
+      return false;
+    } else {
+      errEl.style.display = 'none';
+      errEl.innerText = '';
+      return true;
+    }
+  }
+
+  function proceedToCheckout(){
+    if (!validateForm()) {
+      document.getElementById('billingCard').scrollIntoView({behavior:'smooth'});
+      return;
+    }
+
+    const items = cart.reduce((s,i)=> s + i.qty, 0);
+    const subtotal = cart.reduce((s,i)=> s + (i.qty * i.price), 0);
+    const grand = subtotal + shipping + tax - couponDiscount;
+
+    const modalText = `
+      Items: ${items}\n
+      Subtotal: Rs.${subtotal}\n
+      Shipping: Rs.${shipping}.0\n
+      Coupon Discount: Rs.${couponDiscount}\n
+      ---------------------------\n
+      Grand Total: Rs.${grand}\n
+      Billing Name: ${document.getElementById('firstName').value.trim()} ${document.getElementById('lastName').value.trim()}
+    `;
+    document.getElementById('modalText').innerText = modalText;
+    document.getElementById('modalBackdrop').style.display = 'flex';
+  }
+
+  function closeModal(){
+    document.getElementById('modalBackdrop').style.display = 'none';
+  }
+
+  function goToPayment(){
+    closeModal();
+    alert('Redirecting to payment gateway...\n(Replace this with real payment redirect)');
+  }
+
+
+</script>
+<script>
+    let qty = 1;
+let pricePerItem = 999;
+let shippingCost = 50;
+let discount = 0;
+
+function updateSummary() {
+    let subtotal = qty * pricePerItem;
+    document.getElementById("subtotal").innerText = subtotal;
+    document.getElementById("itemCount").innerText = qty;
+    document.getElementById("discount").innerText = discount;
+
+    let total = subtotal + shippingCost - discount;
+    document.getElementById("total").innerText = total;
+}
+
+function changeQty(value) {
+    qty += value;
+    if (qty < 1) qty = 1;  
+
+    document.getElementById("qty").innerText = qty;
+    document.getElementById("price").innerText = qty * pricePerItem;
+    updateSummary();
+}
+
+function applyCoupon() {
+    let code = document.getElementById("coupon").value;
+
+    if (code === "SAVE10") {
+        discount = 100; 
+        alert("Coupon Applied Successfully! ₹100 Off 🎉");
+    } else {
+        discount = 0;
+        alert("Invalid Coupon code");
+    }
+    updateSummary();
+}
+
+updateSummary();
+</script>
+<br><br>
+<footer class="site-footer">
+    <div class="footer-content-wrapper">
+        
+        <div class="footer-column footer-logo-section">
+            <div class="logo-container">
+                <img src="Frame 427318956.png" alt="Sparkle Gift Logo" class="logo-img">
+                <span class="logo-text">VibeyGiftJoy</span>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Customer service</h3>
+            <ul class="footer-links">
+                <li><a href="#">My Account</a></li>
+                <li><a href="#">Checkup</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Return</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-links">
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Blogs</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Career</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Our information</h3>
+            <ul class="footer-links">
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Terms & Condition</a></li>
+                <li><a href="#">Customer Feed back</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-info">
+            <div class="contact-detail">
+                <span class="contact-label">Mobile:</span> 123-456-789
+            </div>
+            <div class="contact-detail">
+                <span class="contact-label">Email:</span> Email_vibeygif@gmail.com
+            </div>
+            <div class="contact-detail">
+                <span class="contact-label">Address:</span> 12, north city-001
+            </div>
+
+            <div class="social-icons">
+                <a href="#" class="social-icon whatsapp"><img src="whatsapp.png" alt="new"></a>
+                 <a href="#" class="social-icon facebook"><img src="fb.avif" alt="new"></a> 
+                 <a href="#" class="social-icon instagram"><img src="insta2.webp" alt="new"></a> </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom-bar">
+        <p class="copyright">
+            © 2025 Giftey. co. All rights reserved.
+        </p>
+        <div class="bottom-links">
+            <a href="#">Terms & Conditions</a> | 
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

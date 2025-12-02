@@ -1,0 +1,971 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="home.css"> </head>
+
+    
+    <style>
+        
+    </style>
+    
+<body>
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <div class="logo-container">
+                <img src="Frame 427318956.png" alt="Sparkle Gift Logo" class="logo-img">
+                <span class="logo-text">VibeyGiftJoy</span>
+            </div>
+        </div>
+
+        <nav class="navbar-center">
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+   <img src="Photo by Clem Onojeghuo.png" id="profileBtn" class="profile-img">
+
+<div id="accountPanel" class="account-panel">
+    <h3>My Accounts</h3>
+    <ul>
+        <li><a href="account.html"> Account Information</a></li>
+        <li>My order</li>
+        <li>Tracking order</li>
+        <li>Password Manager</li>
+        <li>Logout</li>
+    </ul>
+</div>
+
+                <li><a href="whishlist.html"><img src="heart (2).png" alt="Shopping Cart" class="cart-icon"></a></li>
+                           <li><a href="cart.html"><img src="cart.png" alt="Shopping Cart" class="cart-icon"></a></li>
+
+            </ul>
+        </nav>
+        </header>
+
+        <div class="navbar-right">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                <button type="submit" class="search-icon">
+                    &#128269; </button>
+            </div>
+            <a href="#" class="register-button">Register</a>
+        </div>
+    
+<br><br>
+    
+    <section class="gifting-blog-section">
+    <h2 class="section-title">Gifting Inspiration Blog</h2>
+    
+    <div class="blog-image-strip-container">
+        <div class="blog-image-strip">
+            <img src="image 59.png" alt="Hands holding a craft paper gift with a red ribbon" class="blog-strip-image">
+            <img src="image 49.png" alt="Couple with surprise gift" class="blog-strip-image">
+            <img src="image 50.png" alt="Couple exchanging gifts at a table" class="blog-strip-image">
+        </div>
+    </div>
+</section>
+<br><br>
+<style>
+    body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    
+    }
+.navbar {
+    display: flex;
+    
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 40px;
+    
+    min-height: 100px; 
+}
+.nav-links li a img{
+    width: 50px;
+    height: 50px;
+    
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+.nav-links li a{
+    font-size: 24px;
+    
+}
+.navbar-left {
+    display: flex;
+    align-items: center;
+    
+}
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 200px;
+    gap:20px;
+}
+
+.logo-img {
+    width: 100px; 
+    height: 100px;
+    margin-left: 70px;
+    border-radius: 50%;
+    
+}
+.heart-box {
+    width: 42px;
+    height: 42px;
+    background: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0px 0px 3px rgba(0,0,0,0.15);
+}
+
+.heart-icon {
+    stroke: #777; 
+    transition: 0.3s ease;
+}
+
+.heart-box.active {
+    box-shadow: inset 0 0 10px 2px rgba(255, 204, 0, 0.9);
+}
+
+.heart-box.active .heart-icon {
+   stroke: #ffcc00; 
+}
+
+.logo-text {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 24px;
+    color: #333;
+    margin-top: -10px; 
+}
+
+.navbar-center {
+    
+    flex-grow: 1;
+    display: flex;
+    justify-content: flex-start; 
+    padding-left: 20px; 
+}
+.navbar-right{
+    display: flex;
+    margin-left: 700px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 5px 0;
+    
+}
+
+.nav-links a:hover {
+    color: #f7b400
+}
+
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+.nav-links li img{
+    width: 30px;
+    height: 30px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f0f0f0; 
+    overflow: hidden; 
+    height: 40px; 
+    margin-right: 20px;
+}
+
+.search-box input[type="text"] {
+    border: none;
+    outline: none;
+    padding: 0 10px;
+    background-color: transparent;
+    font-size: 16px;
+    height: 100%;
+    width: 180px; 
+}
+
+.search-icon {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0 10px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+}
+
+
+.register-button {
+    text-decoration: none;
+    background-color: #f7b400; 
+    color: #000; 
+    font-weight: bold;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 18px;
+    text-align: center;
+    min-width: 100px;
+    transition: background-color 0.3s ease;
+}
+
+.register-button:hover {
+    background-color: #e6a700; 
+}
+
+.product-container {
+    width: 70%;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px;
+    margin-left: 120px;
+}
+
+.product-card {
+    width: 260px;
+    border: 2px solid #eee;
+    border-radius: 22px;
+    padding-bottom: 20px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+}
+
+.img-box {
+    width: 100%;
+    height: 260px;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.heart {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 26px;
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 50%;
+    border: 2px solid gold;
+    color: goldenrod;
+}
+
+.product-card h3 {
+    font-size: 18px;
+    margin: 15px 15px 5px;
+}
+
+.price {
+    margin: 0 15px 15px;
+    color: #FF6F00;
+    font-weight: bold;
+}
+
+.btn-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 15px;
+}
+
+.shop {
+    background: #FFC107;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.custom {
+   background-color: white; 
+    border: 2px solid #ccc;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.shop:hover {
+    background: #e5a800;
+}
+
+.custom:hover {
+    border-color: #999;
+}
+.btn-row button{
+background-color: goldenrod;
+    width: 100px;
+    border-radius: 20px;
+    color:black;
+}
+
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+
+.product-card {
+    width: 60px;
+    border: 2px solid #eee;
+    border-radius: 25px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.image-box {
+    position: relative;
+}
+
+.product-card img {
+    width: 100%;
+    height: 260px;
+    border-radius: 18px;
+    object-fit: cover;
+}
+
+
+.heart-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #fff;
+    border: 2px solid #FFD700;
+    color: #FFD700;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+
+.title {
+    font-size: 18px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+
+.price {
+    color: #e63946;
+    margin: 5px 0 15px 0;
+    font-size: 15px;
+}
+
+.btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.shop-btn {
+    background: #f2c401;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
+.customize-btn {
+    background: #fff;
+    border: 2px solid #555;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-row button{
+    height: 40px;
+    width: 100px;
+}
+.site-footer {
+    background-color: #ffc107; /* The vibrant yellow background color */
+    color: #000;
+    padding: 40px 20px 0;
+}
+
+.footer-content-wrapper {
+    display: grid;
+    
+    grid-template-columns: 1.5fr repeat(3, 1fr) 1.5fr; 
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto 30px;
+    padding-bottom: 20px;
+}
+
+
+.footer-logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-container {
+    margin-bottom: 10px;
+}
+
+.logo-img {
+    width: 100px; 
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 5px;
+}
+
+.logo-text {
+    font-family: 'Brush Script MT', cursive; 
+    font-size: 24px;
+    font-weight: normal;
+    display: block;
+    margin-top: -10px;
+}
+
+
+.footer-heading {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #000;
+    font-size: 0.95em;
+    transition: opacity 0.2s;
+}
+
+.footer-links a:hover {
+    opacity: 0.7;
+}
+
+
+.footer-contact-info {
+    font-size: 0.95em;
+}
+
+.contact-detail {
+    margin-bottom: 10px;
+}
+
+.contact-label {
+    font-weight: bold;
+    display: none; 
+}
+
+
+.social-icons {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    color: #ffc107; 
+    border-radius: 50%;
+    font-size: 1.2em;
+    text-decoration: none;
+    line-height: 1; 
+    padding: 5px;
+}
+
+.footer-bottom-bar {
+    text-align: center;
+    padding: 15px 0;
+    
+    background-color: #e6a700; 
+    font-size: 0.85em;
+}
+
+.copyright, .bottom-links {
+    margin: 5px 0;
+}
+
+.footer-bottom-bar a {
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+@media (max-width: 1024px) {
+    .footer-content-wrapper {
+    
+        grid-template-columns: 1fr 1fr 1fr; 
+    }
+    
+    .footer-logo-section {
+        grid-column: span 2; 
+        margin-bottom: 20px;
+    }
+
+    .footer-contact-info {
+        
+        grid-row: 1; 
+        grid-column: 3;
+        text-align: right;
+    }
+    .social-icons {
+        justify-content: flex-end; 
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-content-wrapper {
+        
+        grid-template-columns: 1fr 1fr; 
+    }
+    
+    .footer-logo-section,
+    .footer-contact-info {
+        grid-column: span 2; 
+        text-align: left;
+        margin-bottom: 20px;
+    }
+    
+    .footer-contact-info {
+        grid-row: auto; 
+        order: -1; 
+    }
+    
+    .social-icons {
+        justify-content: flex-start;
+    }
+}
+
+.social-icon  img{
+    width: 300px;
+    height: 30px;
+}
+.profile-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.account-panel {
+    position: absolute;
+    top: 90px;
+    right: 20px;
+    width: 330px;
+    background: #f2c400;
+    padding: 20px;
+    border-radius: 10px;
+    display: none;    
+    z-index: 9999;
+}
+.account-panel li a{
+    color:white
+}
+.account-panel h3 {
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+}
+
+.account-panel ul li {
+    background: black;
+    color: white;
+    padding: 10px;
+    margin: 10px 0;
+}
+.gifting-blog-section {
+    padding: 60px 20px;
+    background-color: #f7f7f7;
+    text-align: center;
+}
+
+.blog-image-strip-container {
+    max-width: 1200px; 
+    margin: 0 auto;
+    overflow-x: auto; 
+    white-space: nowrap; 
+    border: 1px solid #ddd; 
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.blog-image-strip {
+    display: inline-flex;
+    gap: 0px;
+}
+
+.blog-strip-image {
+    height: 250px; 
+    width: auto; 
+    object-fit: cover; 
+    display: block;
+flex-shrink: 0; 
+}
+
+
+@media (max-width: 768px) {
+    .blog-strip-image {
+        height: 180px; 
+    }
+}
+
+@media (max-width: 480px) {
+    .blog-strip-image {
+        height: 150px; 
+    }
+}
+</style>
+<div class="product-container">
+
+    <div class="product-card">
+        <div class="img-box">
+            <img src="image 10.png" alt="">
+            <span class="heart">♡</span>
+        </div>
+        <h3>The Picture Cup set</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The Picture Frame Set','₹1000','frame.jpg')">Shop Now
+
+</button>    
+          <button class="custom">Customize</button>
+        </div>
+    </div>
+
+    
+    <div class="product-card">
+        <div class="img-box">
+            <img src="image 20.png" alt="">
+            <span class="heart">♡</span>
+        </div>
+        <h3>The Gadget accessories</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The Gadget accessories','₹1000','frame.jpg')">Shop Now
+            <button class="custom">Customize</button>
+        </div>
+    </div>
+
+    
+    <div class="product-card">
+        <div class="img-box">
+            <img src="image 21.png" alt="">
+            <span class="heart">♡</span>
+        </div>
+        <h3>The Picture Frame set</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The Picture Frame set','₹1000','frame.jpg')">Shop Now
+            <button class="custom">Customize</button>
+        </div>
+    </div>
+
+
+    <div class="product-card">
+        <div class="img-box">
+            <img src="image 22.png" alt="">
+            <span class="heart">♡</span>
+        </div>
+        <h3>The subscription set</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The subscription set','₹1000','frame.jpg')">Shop Now
+            <button class="custom">Customize</button>
+        </div>
+    </div>
+
+</div>
+<br><br>
+<div class="card-container">
+
+
+    <div class="product-card">
+        <div class="image-box">
+            <img src="image 23.png">
+            <button class="heart-btn">♡</button>
+        </div>
+
+        <h3 class="title">The Greeting Frame set</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The Greeting Frame set','₹1000','frame.jpg')">Shop Now
+            <button class="customize-btn">Customize</button>
+        </div>
+    </div>
+
+    
+    <div class="product-card">
+        <div class="image-box">
+            <img src="image 24.png">
+            <button class="heart-btn">♡</button>
+        </div>
+
+        <h3 class="title">The Flower Combo set</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The Flower Combo set','₹1000','frame.jpg')">Shop Now
+            <button class="customize-btn">Customize</button>
+        </div>
+    </div>
+
+    
+    <div class="product-card">
+        <div class="image-box">
+            <img src="image 25.png">
+            <button class="heart-btn">♡</button>
+        </div>
+
+        <h3 class="title">The Toys Combo set</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The Toys Combo set','₹1000','frame.jpg')">Shop Now
+            <button class="customize-btn">Customize</button>
+        </div>
+    </div>
+
+    
+    <div class="product-card">
+        <div class="image-box">
+            <img src="image 26.png">
+            <button class="heart-btn">♡</button>
+        </div>
+
+        <h3 class="title">The Stationary Sets</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The Stationary Sets','₹1000','frame.jpg')">Shop Now
+            <button class="customize-btn">Customize</button>
+        </div>
+    </div>
+
+</div>
+<br><br>
+<div class="card-container">
+
+    
+    <div class="product-card">
+        <div class="image-box">
+            <img src="image 27.png">
+            <button class="heart-btn">♡</button>
+        </div>
+
+        <h3 class="title">The Picture Frame set</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The Greeting Frame set','₹1000','frame.jpg')">Shop Now
+            <button class="customize-btn">Customize</button>
+        </div>
+    </div>
+
+
+    <div class="product-card">
+        <div class="image-box">
+            <img src="image 55.png">
+            <button class="heart-btn">♡</button>
+        </div>
+
+        <h3 class="title">The Picture Frame set</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The Flower Combo set','₹1000','frame.jpg')">Shop Now
+            <button class="customize-btn">Customize</button>
+        </div>
+    </div>
+
+
+    <div class="product-card">
+        <div class="image-box">
+            <img src="image 18.png">
+            <button class="heart-btn">♡</button>
+        </div>
+
+        <h3 class="title">The Picture Clock set</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The Toys Combo set','₹1000','frame.jpg')">Shop Now
+            <button class="customize-btn">Customize</button>
+        </div>
+    </div>
+
+    
+    <div class="product-card">
+        <div class="image-box">
+            <img src="image 19.png">
+            <button class="heart-btn">♡</button>
+        </div>
+
+        <h3 class="title">The Family Frame Sets</h3>
+        <p class="price">Rs: 1000 Per Package</p>
+
+        <div class="btn-row">
+<button onclick="addToCart('The Stationary Sets','₹1000','frame.jpg')">Shop Now
+            <button class="customize-btn">Customize</button>
+        </div>
+    </div>
+
+</div>
+
+
+</body>
+</html>
+    <script>
+function addToCart(name, price, image) {
+  let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+  cart.push({
+    name: name,
+    price: price,
+    image: image
+  });
+
+  localStorage.setItem("cartItems", JSON.stringify(cart));
+  alert("Added to cart!");
+}
+</script>
+<br><br>
+<footer class="site-footer">
+    <div class="footer-content-wrapper">
+        
+        <div class="footer-column footer-logo-section">
+            <div class="logo-container">
+                <img src="Frame 427318956.png" alt="Sparkle Gift Logo" class="logo-img">
+                <span class="logo-text">VibeyGiftJoy</span>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Customer service</h3>
+            <ul class="footer-links">
+                <li><a href="#">My Account</a></li>
+                <li><a href="#">Checkup</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Return</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-links">
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Blogs</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Career</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Our information</h3>
+            <ul class="footer-links">
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Terms & Condition</a></li>
+                <li><a href="#">Customer Feed back</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-info">
+            <div class="contact-detail">
+                <span class="contact-label">Mobile:</span> 123-456-789
+            </div>
+            <div class="contact-detail">
+                <span class="contact-label">Email:</span> Email_vibeygif@gmail.com
+            </div>
+            <div class="contact-detail">
+                <span class="contact-label">Address:</span> 12, north city-001
+            </div>
+
+            <div class="social-icons">
+                <a href="#" class="social-icon whatsapp"><img src="whatsapp.png" alt="new"></a>
+                 <a href="#" class="social-icon facebook"><img src="fb.avif" alt="new"></a> 
+                 <a href="#" class="social-icon instagram"><img src="insta2.webp" alt="new"></a> </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom-bar">
+        <p class="copyright">
+            © 2025 Giftey. co. All rights reserved.
+        </p>
+        <div class="bottom-links">
+            <a href="#">Terms & Conditions</a> | 
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

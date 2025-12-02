@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+
+    <link rel="stylesheet" href="home.css"> </head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <div class="logo-container">
+                <img src="Frame 427318956.png" alt="Sparkle Gift Logo" class="logo-img">
+                <span class="logo-text">VibeyGiftJoy</span>
+            </div>
+        </div>
+
+        <nav class="navbar-center">
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+   <img src="Photo by Clem Onojeghuo.png" id="profileBtn" class="profile-img">
+
+<div id="accountPanel" class="account-panel">
+    <h3>My Accounts</h3>
+    <ul>
+        <li><a href="account.html"> Account Information</a></li>
+        <li>My order</li>
+        <li>Tracking order</li>
+        <li>Password Manager</li>
+        <li>Logout</li>
+    </ul>
+</div>
+
+                <li><a href="whishlist.html"><img src="heart (2).png" alt="Shopping Cart" class="cart-icon"></a></li>
+                           <li><a href=""><img src="cart.png" alt="Shopping Cart" class="cart-icon"></a></li>
+
+            </ul>
+        </nav>
+        </header>
+
+        <div class="navbar-right">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                <button type="submit" class="search-icon">
+                    &#128269; </button>
+            </div>
+            <a href="#" class="register-button">Register</a>
+        </div>
+    
+<br><br>
+<style>
+    
+  body{font-family:Arial,sans-serif;margin:0;padding:0;}
+  .container{width:90%;margin:auto;}
+  table{width:100%;border-collapse:collapse;margin-top:20px;}
+  th,td{padding:15px;border-bottom:1px solid #ccc;text-align:left;}
+  .order-box{
+    width:250px;border:1px solid #ccc;border-radius:12px;padding:15px;margin-top:20px;
+  }
+  .pay-icons{display:flex;gap:30px;margin-top:25px;justify-content:center;width:100%;}
+  .pay-icons img{width:70px;cursor:pointer;}
+  input{width:70%;padding:10px;border:1px solid #ccc;border-radius:10px;margin-bottom:10px;}
+  .btn{
+    background:#f4c400;border:none;padding:12px 25px;font-weight:bold;
+    border-radius:12px;cursor:pointer;margin-top:10px;
+  }
+  
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2 style="text-align:center;margin-top:30px;">Payment Selection</h2>
+
+  <table>
+    <tr>
+      <td><img src="https://via.placeholder.com/100" width="100"></td>
+      <td>The Picture Frame Set</td>
+      <td>22 August 2025</td>
+      <td style="color:green;font-weight:bold;">₹1000</td>
+    </tr>
+  </table>
+
+  <div style="display:flex; gap:40px; margin-top:25px;">
+
+    <div class="order-box">
+      <h3>Order Summary</h3>
+      <p>Items: 1</p>
+      <p>Subtotal: ₹1200</p>
+      <p>Shipping: ₹0</p>
+      <p>Taxes: ₹0</p>
+      <p>Coupon Discount: ₹200</p>
+      <hr>
+      <h3 style="color:green;">Total: ₹1000</h3>
+    </div>
+
+    <div>
+      <div class="pay-icons">
+        <img src="gpay.jpg">
+        <img src="phonepy.jpg">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Paytm_logo.png">
+      </div>
+
+      <br><br>
+      <label>Name:</label><br>
+      <input type="text" placeholder="Enter Name"><br>
+
+      <label>Enter UPI ID:</label><br>
+      <input type="text" placeholder="example@upi"><br>
+
+      <button class="btn" onclick="paymentSuccess()">Proceed</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function paymentSuccess(){
+  alert("Payment Successfully Submitted!");
+  window.location.href = "success.html";  
+}
+</script>
+<br><br>
+<footer class="site-footer">
+    <div class="footer-content-wrapper">
+        
+        <div class="footer-column footer-logo-section">
+            <div class="logo-container">
+                <img src="Frame 427318956.png" alt="Sparkle Gift Logo" class="logo-img">
+                <span class="logo-text">VibeyGiftJoy</span>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Customer service</h3>
+            <ul class="footer-links">
+                <li><a href="#">My Account</a></li>
+                <li><a href="#">Checkup</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Return</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-links">
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Blogs</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Career</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Our information</h3>
+            <ul class="footer-links">
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Terms & Condition</a></li>
+                <li><a href="#">Customer Feed back</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-info">
+            <div class="contact-detail">
+                <span class="contact-label">Mobile:</span> 123-456-789
+            </div>
+            <div class="contact-detail">
+                <span class="contact-label">Email:</span> Email_vibeygif@gmail.com
+            </div>
+            <div class="contact-detail">
+                <span class="contact-label">Address:</span> 12, north city-001
+            </div>
+
+            <div class="social-icons">
+                <a href="#" class="social-icon whatsapp"><img src="whatsapp.png" alt="new"></a>
+                 <a href="#" class="social-icon facebook"><img src="fb.avif" alt="new"></a> 
+                 <a href="#" class="social-icon instagram"><img src="insta2.webp" alt="new"></a> </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom-bar">
+        <p class="copyright">
+            © 2025 Giftey. co. All rights reserved.
+        </p>
+        <div class="bottom-links">
+            <a href="#">Terms & Conditions</a> | 
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Bar</title>
+    <style>
+    </style>
+    <link rel="stylesheet" href="home.css"> </head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <div class="logo-container">
+                <img src="Frame 427318956.png" alt="Sparkle Gift Logo" class="logo-img">
+                <span class="logo-text">VibeyGiftJoy</span>
+            </div>
+        </div>
+
+        <nav class="navbar-center">
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+   <img src="Photo by Clem Onojeghuo.png" id="profileBtn" class="profile-img">
+
+<div id="accountPanel" class="account-panel">
+    <h3>My Accounts</h3>
+    <ul>
+        <li><a href="account.html"> Account Information</a></li>
+        <li>My order</li>
+        <li>Tracking order</li>
+        <li>Password Manager</li>
+        <li>Logout</li>
+    </ul>
+</div>
+
+                <li><a href="whishlist.html"><img src="heart (2).png" alt="Shopping Cart" class="cart-icon"></a></li>
+                           <li><a href=""><img src="cart.png" alt="Shopping Cart" class="cart-icon"></a></li>
+
+            </ul>
+        </nav>
+        </header>
+
+        <div class="navbar-right">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                <button type="submit" class="search-icon">
+                    &#128269; </button>
+            </div>
+            <a href="#" class="register-button">Register</a>
+        </div>
+    
+<br><br>
+<link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+<div class="cart-container">
+
+    <div class="cart-header">
+        <div>Product</div>
+        <div>Names</div>
+        <div>Quantity</div>
+    </div>
+
+    <br><br>
+    <div id="cartItems"></div>
+
+    <div class="coupon-section">
+        <input type="text" id="couponCode" placeholder="Coupencode">
+        <button class="apply-btn" onclick="applyCoupon()">Apply coupen</button>
+
+        <p class="clear-cart" onclick="clearCart()">Clear Shopping cart</p>
+    </div>
+
+    <div class="summary-box">
+        <h3>Order Summary</h3>
+
+        <div class="row"><span>Items</span><span id="itemCount">0</span></div>
+        <div class="row"><span>Subtotal</span><span id="subtotal">Rs.0</span></div>
+        <div class="row"><span>Shipping</span><span>Rs.00.0</span></div>
+        <div class="row"><span>Taxes</span><span>Rs.00.0</span></div>
+        <div class="row"><span>Coupan Discount</span><span id="discount">Rs.0</span></div>
+
+        <div class="total-row">
+            <span>Total</span>
+            <span id="total" class="green-price">₹0</span>
+        </div>
+
+        <button class="checkout-btn"><a href="bill.html">Proceed to Checkout</a></button>
+    </div>
+
+</div>
+
+<script>
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+    let container = document.getElementById("cartItems");
+    container.innerHTML = "";
+
+    let subtotal = 0;
+
+    cart.forEach((item, index) => {
+        let price = parseInt(item.price.replace("₹",""));
+
+        subtotal += price * (item.qty || 1);
+
+        container.innerHTML += `
+        <div class="cart-row">
+            <img src="${item.image}" class="cart-img">
+
+            <div class="cart-name">${item.name}</div>
+
+            <div class="qty-box">
+                <button onclick="changeQty(${index}, -1)">-</button>
+                <span>${item.qty || 1}</span>
+                <button onclick="changeQty(${index}, 1)">+</button>
+            </div>
+
+            <div class="cart-price green-price">₹${price}</div>
+        </div>
+        `;
+    });
+
+    document.getElementById("itemCount").innerText = cart.length;
+    document.getElementById("subtotal").innerText = "Rs." + subtotal;
+    updateTotal();
+}
+
+function changeQty(i, num) {
+    let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+    cart[i].qty = (cart[i].qty || 1) + num;
+
+    if (cart[i].qty < 1) cart[i].qty = 1;
+
+    localStorage.setItem("cartItems", JSON.stringify(cart));
+    loadCart();
+}
+
+function applyCoupon() {
+    let code = document.getElementById("couponCode").value;
+    if (code === "SAVE200") {
+        localStorage.setItem("discount", 200);
+    } else {
+        localStorage.setItem("discount", 0);
+    }
+    updateTotal();
+}
+
+function updateTotal() {
+    let subtotal = parseInt(document.getElementById("subtotal").innerText.replace("Rs.",""));
+    let discount = parseInt(localStorage.getItem("discount")) || 0;
+
+    document.getElementById("discount").innerText = "Rs." + discount;
+
+    let total = subtotal - discount;
+    document.getElementById("total").innerText = "₹" + total;
+}
+
+function clearCart() {
+    localStorage.removeItem("cartItems");
+    location.reload();
+}
+
+loadCart();
+</script>
+<style>
+    
+    body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f8f8;
+    margin: 0;
+}
+
+.cart-container {
+    width: 95%;
+    max-width: 1180px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: 65% 35%;
+    gap: 25px;
+}
+
+.cart-header {
+    grid-column: 1 / 3;
+    background: #e6c009;
+    color: #000;
+    padding: 20px 40px;
+    font-size: 22px;
+    font-weight: 600;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: 30% 40% 30%;
+}
+.cart-row {
+    grid-template-columns: 20% 45% 20% 15%;
+}
+
+.cart-row {
+    background: #fff;
+    margin-top: 50px;
+    padding: 50px;
+    display: grid;
+    grid-template-columns: 20% 40% 40% 20%;
+    align-items: center;
+    border-radius: 8px;
+    border-bottom: 1px solid #ccc;
+
+
+    
+}
+
+.cart-img {
+    width: 130px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.cart-name {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.qty-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+}
+
+.qty-box button {
+    width: 35px;
+    height: 35px;
+    border-radius: 6px;
+    border: 1px solid #000;
+    background: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.qty-box span {
+    padding: 0 15px;
+    font-size: 20px;
+}
+
+.cart-price {
+    font-size: 20px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.green-price {
+    color: #03A700;
+}
+
+.coupon-section {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.coupon-section input {
+    width: 230px;
+    height: 48px;
+    border-radius: 40px;
+    border: 2px solid #b3b3b3;
+    padding-left: 20px;
+    font-size: 16px;
+}
+
+.apply-btn {
+    background: #e6c009;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 40px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.clear-cart {
+    margin-left: 40px;
+    font-size: 16px;
+    color: #e6c009;
+    cursor: pointer;
+}
+
+.summary-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+.summary-box h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 18px;
+    border-bottom: 1px solid #ddd;
+    
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0 10px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+.checkout-btn {
+    width: 100%;
+    background: #e6c009;
+    color: black;
+    font-size: 18px;
+    padding: 14px 0;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+</style>
+<footer class="site-footer">
+    <div class="footer-content-wrapper">
+        
+        <div class="footer-column footer-logo-section">
+            <div class="logo-container">
+                <img src="Frame 427318956.png" alt="Sparkle Gift Logo" class="logo-img">
+                <span class="logo-text">VibeyGiftJoy</span>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Customer service</h3>
+            <ul class="footer-links">
+                <li><a href="#">My Account</a></li>
+                <li><a href="#">Checkup</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Return</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-links">
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Blogs</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Career</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="footer-heading">Our information</h3>
+            <ul class="footer-links">
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Terms & Condition</a></li>
+                <li><a href="#">Customer Feed back</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-info">
+            <div class="contact-detail">
+                <span class="contact-label">Mobile:</span> 123-456-789
+            </div>
+            <div class="contact-detail">
+                <span class="contact-label">Email:</span> Email_vibeygif@gmail.com
+            </div>
+            <div class="contact-detail">
+                <span class="contact-label">Address:</span> 12, north city-001
+            </div>
+
+            <div class="social-icons">
+                <a href="#" class="social-icon whatsapp"><img src="whatsapp.png" alt="new"></a>
+                 <a href="#" class="social-icon facebook"><img src="fb.avif" alt="new"></a> 
+                 <a href="#" class="social-icon instagram"><img src="insta2.webp" alt="new"></a> </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom-bar">
+        <p class="copyright">
+            © 2025 Giftey. co. All rights reserved.
+        </p>
+        <div class="bottom-links">
+            <a href="#">Terms & Conditions</a> | 
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
+</body>
+</html>
